@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {"id": 0, "x": 0.0, "y": 0.0, "support": "pin"},
+    {"id": 1, "x": 3.0, "y": 0.0, "support": null},
+    {"id": 2, "x": 6.0, "y": 0.0, "support": "roller"},
+    {"id": 3, "x": 1.5, "y": 1.5, "support": null},
+    {"id": 4, "x": 4.5, "y": 1.5, "support": null}
+  ],
+  "members": [
+    {"id": 0, "start": 0, "end": 1},
+    {"id": 1, "start": 1, "end": 2},
+    {"id": 2, "start": 0, "end": 3},
+    {"id": 3, "start": 3, "end": 4},
+    {"id": 4, "start": 4, "end": 2},
+    {"id": 5, "start": 1, "end": 3},
+    {"id": 6, "start": 1, "end": 4}
+  ],
+  "loads": [
+    {"node": 3, "Fx": 0.0, "Fy": -10.0},
+    {"node": 4, "Fx": 0.0, "Fy": -10.0}
+  ]
+}

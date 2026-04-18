@@ -1,0 +1,8 @@
+# 密钥目录，禁止上传
+.streamlit/
+
+# 缓存、垃圾文件
+__pycache__/
+*.pyc
+*.log
+.vscode/

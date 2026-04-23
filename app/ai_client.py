@@ -50,6 +50,7 @@ def _get_deepseek_client():
     return OpenAI(
         api_key=_get_key("DEEPSEEK_API_KEY"),
         base_url="https://api.deepseek.com",
+        timeout=30.0,
     )
 
 

@@ -134,15 +134,23 @@ with tab_nl:
     if st.button("🤖 AI 转换为 JSON", type="primary"):
         try:
             from app.ai_client import parse_truss_from_text
-            with st.spinner("Claude 正在解析您的描述..."):
+            with st.spinner("DeepSeek 正在解析您的描述..."):
                 json_str = parse_truss_from_text(nl_input)
             st.success("✅ 转换成功！")
             st.code(json_str, language="json")
             st.session_state["nl_generated_json"] = json_str
         except ImportError:
             st.error("AI 模块未就绪，请先完成 Phase 4 实现。")
+        except TimeoutError:
+            st.error("⏱ 请求超时（30s），请检查网络连接或稍后重试。")
         except Exception as e:
-            st.error(f"转换失败：{e}")
+            err = str(e)
+            if "timed out" in err.lower() or "timeout" in err.lower():
+                st.error("⏱ 请求超时，请检查网络连接后重试。")
+            elif "authentication" in err.lower() or "invalid api key" in err.lower() or "401" in err:
+                st.error("🔑 API Key 无效，请在 `.streamlit/secrets.toml` 中更新 DEEPSEEK_API_KEY。")
+            else:
+                st.error(f"转换失败：{e}")
 
     if st.session_state.get("nl_generated_json"):
         if st.button("📋 使用此 JSON"):
